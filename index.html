@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Automatic Car Parking - Dijkstra Algorithm</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚗 Automatic Car Parking System</h1>
+            <p>Using Dijkstra's Algorithm for Optimal Pathfinding</p>
+        </header>
+
+        <div class="controls">
+            <div class="control-group">
+                <button id="parkCarBtn" class="btn btn-primary">Park New Car</button>
+                <button id="resetBtn" class="btn btn-secondary">Reset Parking Lot</button>
+                <button id="clearCarsBtn" class="btn btn-secondary">Clear All Cars</button>
+            </div>
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="stat-label">Available Spots:</span>
+                    <span id="availableSpots" class="stat-value">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Total Spots:</span>
+                    <span id="totalSpots" class="stat-value">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Parked Cars:</span>
+                    <span id="parkedCars" class="stat-value">0</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="parking-lot-container">
+                <canvas id="parkingCanvas"></canvas>
+            </div>
+
+            <div class="algorithm-visualization">
+                <h3>🔍 Dijkstra Algorithm Visualization</h3>
+                <div class="viz-controls">
+                    <button id="playVizBtn" class="btn btn-primary" disabled>Play Animation</button>
+                    <button id="resetVizBtn" class="btn btn-secondary" disabled>Reset</button>
+                    <button id="stepVizBtn" class="btn btn-secondary" disabled>Step Forward</button>
+                </div>
+                <div class="viz-info">
+                    <div class="viz-status">
+                        <span id="vizStatus">No algorithm running</span>
+                    </div>
+                    <div class="viz-stats">
+                        <div class="viz-stat">
+                            <span class="viz-stat-label">Step:</span>
+                            <span id="vizStep">0</span>
+                        </div>
+                        <div class="viz-stat">
+                            <span class="viz-stat-label">Visited:</span>
+                            <span id="vizVisited">0</span>
+                        </div>
+                        <div class="viz-stat">
+                            <span class="viz-stat-label">Distance:</span>
+                            <span id="vizDistance">-</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="viz-explanation">
+                    <h4>Algorithm Steps:</h4>
+                    <div id="vizSteps" class="steps-container"></div>
+                </div>
+                <div class="unreachable-info" id="unreachableInfo" style="display: none;">
+                    <h4>⚠️ Unreachable Spots:</h4>
+                    <div id="unreachableSpots"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-panel">
+            <h3>How it works:</h3>
+            <ul>
+                <li><strong>Dijkstra's Algorithm</strong> finds the shortest path from entry point to nearest available parking spot</li>
+                <li><strong>Green cells</strong> = Available parking spots</li>
+                <li><strong>Red cells</strong> = Occupied parking spots</li>
+                <li><strong>Gray cells</strong> = Obstacles</li>
+                <li><strong>Blue line</strong> = Calculated path using Dijkstra</li>
+                <li><strong>Yellow circle</strong> = Car position</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="dijkstra.js"></script>
+    <script src="parking-lot.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
+
